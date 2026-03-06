@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Situs Khusus Ayang Lucu</title>
+    <style>
+        body {
+            background-color: #ffeef8;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            text-align: center;
+            overflow-x: hidden;
+            color: #ff4d94;
+        }
+
+        header { padding: 20px; }
+        
+        .main-img {
+            width: 200px;
+            border-radius: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .btn-container { height: 100px; margin-top: 20px; }
+
+        button {
+            padding: 15px 25px;
+            font-size: 18px;
+            cursor: pointer;
+            border: none;
+            border-radius: 50px;
+            transition: 0.3s;
+        }
+
+        #btn-yes { background-color: #ff4d94; color: white; }
+        #btn-no { 
+            background-color: #ccc; 
+            color: #333; 
+            position: absolute; 
+        }
+
+        .gallery {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+
+        .gallery img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border: 5px solid white;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .gallery img:hover { transform: scale(1.2) rotate(5deg); }
+
+        #secret-message {
+            display: none;
+            font-size: 24px;
+            margin-top: 30px;
+            font-weight: bold;
+        }
+
+        /* Animasi Love */
+        .heart {
+            position: fixed;
+            top: -10px;
+            font-size: 20px;
+            user-select: none;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Halo Cantiknya Aku! ❤️</h1>
+        <p>Lagi cemberut ya? Sini aku hibur dulu...</p>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpwaGZ4ZzB3eXNoeXNoeXNoeXNoeXNoeXNoeXNoeXNoeXNoJmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/C9x8gX02Snx1m/giphy.gif" class="main-img" alt="Lucu">
+    </header>
+
+    <div class="btn-container">
+        <p>Maafin aku ya? (Klik Tombol di Bawah)</p>
+        <button id="btn-yes" onclick="showLove()">Iya, Sayang!</button>
+        <button id="btn-no" onmouseover="moveButton()">Nggak!</button>
+    </div>
+
+    <div id="secret-message">
+        🎉 YEEEY! Aku janji bakal jajanin boba! 🧋✨
+    </div>
+
+    <div class="gallery">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpwaGZ4ZzB3eXNoeXNoeXNoeXNoeXNoeXNoeXNoeXNoeXNoJmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/mlvseq9nOe4A8/giphy.gif" alt="meme1">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpwaGZ4ZzB3eXNoeXNoeXNoeXNoeXNoeXNoeXNoeXNoeXNoJmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/5GoVLqeAOo6PK/giphy.gif" alt="meme2">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpwaGZ4ZzB3eXNoeXNoeXNoeXNoeXNoeXNoeXNoeXNoeXNoJmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/CuMiNoTRz2DH2/giphy.gif" alt="meme3">
+    </div>
+
+    <script>
+        // Fungsi buat tombol "Nggak" lari-larian
+        function moveButton() {
+            const btn = document.getElementById('btn-no');
+            const x = Math.random() * (window.innerWidth - btn.clientWidth);
+            const y = Math.random() * (window.innerHeight - btn.clientHeight);
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        // Fungsi buat munculin love dan pesan
+        function showLove() {
+            document.getElementById('secret-message').style.display = 'block';
+            for (let i = 0; i < 50; i++) {
+                createHeart();
+            }
+            alert("Makasih udah dimaafin! Kamu yang paling cantik sedunia! 😍");
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+
+            let top = -10;
+            const interval = setInterval(() => {
+                top += 2;
+                heart.style.top = top + 'px';
+                if (top > window.innerHeight) {
+                    heart.remove();
+                    clearInterval(interval);
+                }
+            }, 20);
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
